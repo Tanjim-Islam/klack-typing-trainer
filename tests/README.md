@@ -31,6 +31,7 @@ Run the remaining checks with the same `run-code --filename` command:
 | `race-check.js` | A fresh `klack-race` session. Needs the configured Supabase Realtime connection. Two isolated guests complete two real 30-second races, cancel/request/accept a rematch, verify input and disconnect. No account rows are written. |
 | `room-guards-check.js` | Any session. Checks a third racer, the host leaving before start, and an empty room over real Realtime. |
 | `drill-trend-check.js` | Any session. Creates a separate context and completes two saved-drill runs to verify the displayed speed change and history. |
+| `typing-space-layout-check.js` | A fresh session with a real clock. Leading, repeated and held Space, partial-word skip, four-sided padding, six viewport sizes, multi-line caret, dark/light themes, reduced motion, zoom-sized layout, pointer focus and rapid Tab/Enter restarts. |
 
 Open each fresh named session using the `open` command above. Close it afterward
 with `playwright-cli -s=SESSION close`. The browser files are standalone async

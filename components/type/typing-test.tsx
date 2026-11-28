@@ -251,7 +251,7 @@ function TestBody({ initialConfig }: { initialConfig: TestConfig }) {
       <div
         className={cn(
           focusStage &&
-            "mx-auto flex min-h-full w-full max-w-5xl items-center py-8 sm:py-12",
+            "mx-auto flex min-h-full w-full max-w-7xl items-center py-6 sm:py-10",
         )}
       >
         <textarea
@@ -271,10 +271,11 @@ function TestBody({ initialConfig }: { initialConfig: TestConfig }) {
           className="sr-only"
         />
         <Panel
+          data-focus-typing={focusStage ? "" : undefined}
           className={cn(
             "overflow-hidden",
             focusStage &&
-              "w-full overflow-visible border-0 bg-transparent shadow-none",
+              "w-full overflow-visible border-0 bg-transparent px-5 py-7 shadow-none sm:px-10 sm:py-10 lg:px-12 lg:py-12",
           )}
         >
           {!focusStage && !dailyStep ? (
@@ -290,7 +291,10 @@ function TestBody({ initialConfig }: { initialConfig: TestConfig }) {
 
           {dailyStep ? (
             <div
-              className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm text-ink-soft"
+              className={cn(
+                "flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm text-ink-soft",
+                focusStage && "px-0 pb-6 pt-0 sm:px-0",
+              )}
               aria-live="polite"
             >
               <span>
@@ -316,7 +320,7 @@ function TestBody({ initialConfig }: { initialConfig: TestConfig }) {
             <div
               className={cn(
                 "flex flex-col gap-5 px-4 py-5 sm:px-6 sm:py-6",
-                focusStage && "gap-8 px-1 pb-0 pt-1 sm:px-1 sm:pb-0 sm:pt-1",
+                focusStage && "gap-8 p-0 sm:gap-10 sm:p-0",
               )}
             >
               <LiveHud

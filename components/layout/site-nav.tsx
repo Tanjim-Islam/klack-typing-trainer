@@ -49,7 +49,7 @@ function StreakChip() {
 
   return (
     <Tooltip content={`${streak} day${streak === 1 ? "" : "s"} in a row with at least one test`}>
-      <span className="flex items-center gap-1.5 rounded-md border border-accent/25 bg-accent-soft px-2 py-1 font-mono text-[0.6875rem] font-medium leading-none text-accent">
+      <span className="hidden items-center gap-1.5 rounded-md border border-accent/25 bg-accent-soft px-2 py-1 font-mono text-[0.6875rem] font-medium leading-none text-accent sm:flex">
         <Flame className="size-3.5" aria-hidden />
         <span className="tnum">{streak}</span>
         <span className="sr-only">day streak</span>
@@ -63,7 +63,7 @@ export function TopNav({ initialAccount = null }: { initialAccount?: Account | n
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-canvas/85 backdrop-blur-md">
-      <div className="mx-auto flex h-15 w-full max-w-6xl items-center gap-3 px-4 sm:gap-6 sm:px-6">
+      <div className="mx-auto flex h-15 w-full max-w-6xl items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:gap-6">
         <Wordmark />
 
         <nav aria-label="Main" className="hidden md:block">
@@ -83,7 +83,7 @@ export function TopNav({ initialAccount = null }: { initialAccount?: Account | n
                     )}
                   >
                     <link.icon className="size-4" aria-hidden />
-                    {link.label}
+                    <span className="sr-only lg:not-sr-only">{link.label}</span>
                   </Link>
                 </li>
               );

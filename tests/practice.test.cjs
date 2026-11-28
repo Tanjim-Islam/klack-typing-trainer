@@ -91,14 +91,52 @@ test("repair remembers an incorrect word even after backspace fixes it", () => {
 test("rejected errors, skipped words and a missing space stay in the repair record", () => {
   const rejected = type(createEngine("This: then"), "xh", true);
   assert.equal(built(rejected).training.missedWords[0].word, "This:");
-  const skipped = type(createEngine("the other"), " ");
+  const skipped = type(createEngine("the other"), "t ");
   assert.deepEqual(built(skipped).training.missedWords, [
-    { word: "the", misses: 3 },
+    { word: "the", misses: 2 },
   ]);
   assert.equal(
     built(type(createEngine("a b"), "axb")).training.missedWords[0].word,
     "a",
   );
+});
+
+test("spaces at the start of a word do not start the clock or change accuracy", () => {
+  for (const stopOnError of [false, true]) {
+    const initial = createEngine("the other final");
+    assert.strictEqual(type(initial, " ".repeat(30), stopOnError), initial);
+    assert.equal(initial.started, false);
+    assert.equal(initial.keystrokes, 0);
+  }
+});
+
+test("Space skips only the started word, then repeated spaces leave the next word alone", () => {
+  for (const stopOnError of [false, true]) {
+    const skipped = type(createEngine("the other final"), "t ", stopOnError);
+    assert.equal(skipped.cursor, 4);
+    assert.deepEqual(skipped.states.slice(0, 4), ["correct", "skipped", "skipped", "correct"]);
+    assert.strictEqual(type(skipped, " ".repeat(30), stopOnError), skipped);
+    assert.deepEqual(skipped.wordMisses, { 0: 2 });
+    const next = type(skipped, "o ", stopOnError);
+    assert.equal(next.cursor, 10);
+    assert.strictEqual(type(next, " ".repeat(30), stopOnError), next);
+  }
+});
+
+test("extra spaces after a completed word and after backspace cannot skip an untouched word", () => {
+  const completed = type(createEngine("the other"), "the ");
+  assert.strictEqual(type(completed, "   "), completed);
+  const rewound = applyBackspace(type(completed, "o"));
+  assert.equal(rewound.cursor, 4);
+  assert.strictEqual(type(rewound, "   "), rewound);
+});
+
+test("spaces required by code indentation still work", () => {
+  const indented = type(createEngine("  let value"), "  ");
+  assert.equal(indented.cursor, 2);
+  assert.equal(indented.correctKeystrokes, 2);
+  assert.strictEqual(type(indented, "   "), indented);
+  assert.equal(type(indented, "l ").cursor, 6);
 });
 test("a clean result offers no repair", () =>
   assert.equal(

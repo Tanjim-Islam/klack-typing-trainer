@@ -371,6 +371,16 @@
     --type-lh: 3.6rem;
     --type-fs: 1.9rem;
   }
+
+  [data-focus-typing] .type-surface {
+    --type-lh: 3.4rem;
+    --type-fs: 1.75rem;
+  }
+
+  [data-focus-typing] .type-surface[data-size="lg"] {
+    --type-lh: 3.8rem;
+    --type-fs: 2rem;
+  }
 }
 
 .type-track {

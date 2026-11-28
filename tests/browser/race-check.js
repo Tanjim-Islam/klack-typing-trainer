@@ -37,7 +37,15 @@ async (page) => {
       await hostInput.focus();
       await page.keyboard.type(target[0]);
       await hostInput.evaluate((element, char) => element.dispatchEvent(new InputEvent('beforeinput', { bubbles: true, cancelable: true, inputType: 'insertText', data: char })), target[1]);
-      await page.keyboard.type(target.slice(2, 55));
+      const boundary = target.indexOf(' ')+1;
+      await page.keyboard.type(target.slice(2, boundary));
+      for (let i=0; i<12; i++) await page.keyboard.press('Space');
+      await page.keyboard.type(target.slice(boundary, 55));
+      const layout = await page.locator('[data-focus-typing]').evaluate(el => {
+        const panel=el.getBoundingClientRect(), surface=el.querySelector('.type-surface').getBoundingClientRect();
+        return {left:surface.left-panel.left,right:panel.right-surface.right,bottom:panel.bottom-surface.bottom};
+      });
+      assert(Object.values(layout).every(gap => gap >= 19), 'Race typing area has no breathing room');
       await rivalInput.focus(); await rival.keyboard.type(target.slice(0, 45));
       await page.getByRole('button', { name: 'Rematch', exact: true }).waitFor({ timeout: 40000 });
       await rival.getByRole('button', { name: 'Rematch', exact: true }).waitFor({ timeout: 5000 });

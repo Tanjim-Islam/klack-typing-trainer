@@ -14,7 +14,7 @@ export interface EngineState {
   states: CharState[];
   /** Index of the next character to type. Equals target.length when complete. */
   cursor: number;
-  /** Every printable key press, including ones that were rejected. */
+  /** Printable attempts, including rejections but excluding ignored leading spaces. */
   keystrokes: number;
   correctKeystrokes: number;
   keyStats: Record<string, KeyTally>;
@@ -101,8 +101,9 @@ export interface ApplyOptions {
  * Applies one printable character.
  *
  * Space is special: pressing it mid-word means "I'm moving on", so the rest of
- * the word is marked skipped and the cursor jumps past the next space. Skipped
- * characters count against accuracy, which is what makes the shortcut a
+ * the word is marked skipped and the cursor jumps past the next space. Spaces
+ * at the start of an untouched word are ignored, so holding Space cannot skip
+ * through the passage. Skipped characters count against accuracy, which makes it a
  * trade-off rather than a free pass.
  */
 export function applyChar(
@@ -115,6 +116,9 @@ export function applyChar(
   const expected = state.target[state.cursor];
 
   if (char === " " && expected !== " ") {
+    if (state.cursor === 0 || /\s/.test(state.target[state.cursor - 1]))
+      return state;
+
     const nextSpace = state.target.indexOf(" ", state.cursor);
     if (nextSpace === -1) {
       // Last word of the text: nothing to skip to, so treat it as a rejection.

@@ -743,8 +743,8 @@ function RaceFocusStage({
 
   return (
     <div className="fixed inset-x-0 bottom-0 top-15 z-30 overflow-y-auto bg-canvas px-4 sm:px-6">
-      <div className="mx-auto flex min-h-full w-full max-w-5xl items-center py-8 sm:py-12">
-        <div className="flex w-full flex-col gap-8">
+      <div className="mx-auto flex min-h-full w-full max-w-7xl items-center py-6 sm:py-10">
+        <div data-focus-typing="" className="flex w-full flex-col gap-8 px-5 py-7 sm:gap-10 sm:px-10 sm:py-10 lg:px-12 lg:py-12">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex items-end gap-7 sm:gap-10">
               <RaceReadout
